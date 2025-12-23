@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 import 'package:trace_app/image_field_screen.dart';
 import 'package:trace_app/screens/final_entity_register_screen.dart';
 
@@ -11,7 +12,7 @@ class RegisterEntityNextScreen extends StatefulWidget {
   }
 }
 
-// TextEditingController userInput = TextEditingController();
+TextEditingController userInput = TextEditingController();
 
 // Color c1 = Colors.amber;
 // Color? selectedColor;
@@ -19,6 +20,31 @@ class RegisterEntityNextScreen extends StatefulWidget {
 String? selectedAggregatorType;
 
 class _RegisterEntityNextScreenState extends State<RegisterEntityNextScreen> {
+  final TextEditingController orgNameController = TextEditingController();
+  DateTime registrationDate = DateTime.now();
+
+  String formatDate(DateTime date) {
+    return '${_monthName(date.month)} ${date.day}, ${date.year}';
+  }
+
+  String _monthName(int month) {
+    const months = [
+      'January',
+      'February',
+      'March',
+      'April',
+      'May',
+      'June',
+      'July',
+      'August',
+      'September',
+      'October',
+      'November',
+      'December',
+    ];
+    return months[month - 1];
+  }
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -60,7 +86,7 @@ class _RegisterEntityNextScreenState extends State<RegisterEntityNextScreen> {
                   Padding(
                     padding: const EdgeInsets.all(1),
                     child: TextField(
-                      // controller: userInput,
+                      controller: orgNameController,
                       decoration: InputDecoration(
                         hintText: 'Enter your organization name here',
                         labelText: 'Your name goes here',
@@ -175,18 +201,84 @@ class _RegisterEntityNextScreenState extends State<RegisterEntityNextScreen> {
                   SizedBox(height: 20),
 
                   SizedBox(
-                    width: double.infinity,
+                    width: MediaQuery.sizeOf(context).width,
                     height: 56,
                     child: ElevatedButton(
-                      onPressed: () {
-                        Navigator.push(
+                      onPressed: () async {
+                        final String organizationName = orgNameController.text
+                            .trim();
+                        if (organizationName.isEmpty) {
+                          ScaffoldMessenger.of(context).showSnackBar(
+                            const SnackBar(
+                              backgroundColor: Colors.deepOrangeAccent,
+                              shape: BeveledRectangleBorder(
+                                borderRadius: BorderRadius.only(
+                                  topLeft: Radius.circular(12),
+                                ),
+                              ),
+                              content: Text('Please Enter organization name'),
+                            ),
+                          );
+                          return;
+                        }
+
+                        final String formattedDate = formatDate(
+                          registrationDate,
+                        );
+                        final String entry =
+                            '$organizationName . $formattedDate';
+
+                        final prefs = await SharedPreferences.getInstance();
+                        List<String> recentEntries =
+                            prefs.getStringList('recent_entries') ?? [];
+                        recentEntries.insert(0, entry);
+
+                        if (recentEntries.length > 10) {
+                          recentEntries = recentEntries.sublist(0, 10);
+                        }
+
+                        await prefs.setStringList(
+                          'recent_entries',
+                          recentEntries,
+                        );
+
+                        // Go to success screen
+                        await Navigator.push(
                           context,
                           MaterialPageRoute(
-                            builder: (BuildContext context) {
-                              return FinalEntityRegisterScreen();
-                            },
+                            builder: (BuildContext context) =>
+                                const FinalEntityRegisterScreen(),
                           ),
                         );
+
+                        // await prefs.setString(
+                        //   'latest_org_name',
+                        //   organizationName,
+                        // );
+                        // await prefs.setString('latest_reg_date', formattedDate);
+
+                        // await Navigator.push(
+                        //   context,
+                        //   MaterialPageRoute(
+                        //     builder: (BuildContext context) =>
+                        //         const FinalEntityRegisterScreen(),
+                        //   ),
+                        // );
+
+                        if (mounted) {
+                          Navigator.pop(context);
+                        }
+                        // final result = <String, String>{
+                        //   'orgName': organizationName,
+                        //   'date': formatDate(registrationDate),
+                        // };
+                        // await Navigator.push(
+                        //   context,
+                        //   MaterialPageRoute(
+                        //     builder: (_) => const FinalEntityRegisterScreen(),
+                        //   ),
+                        // );
+                        // Navigator.pop(context, result);
                       },
 
                       style: ElevatedButton.styleFrom(

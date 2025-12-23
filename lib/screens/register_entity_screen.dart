@@ -11,6 +11,7 @@ class RegisterEntityScreen extends StatefulWidget {
 }
 
 class _RegisterEntityScreen extends State<RegisterEntityScreen> {
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(

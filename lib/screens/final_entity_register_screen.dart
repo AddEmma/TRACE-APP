@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:trace_app/login/login_screen.dart';
 import 'package:trace_app/screens/dashboard_screen.dart';
 import 'package:trace_app/screens/register_entity_next_screen.dart';
 import 'package:trace_app/screens/uuid_screen.dart';
@@ -66,7 +67,8 @@ class _FinalEntityRegisterScreenState extends State<FinalEntityRegisterScreen> {
                 Navigator.push(
                   context,
                   MaterialPageRoute(
-                    builder: (BuildContext context) => DashboardScreen(),
+                    builder: (BuildContext context) =>
+                        DashboardScreen(userName: enterName.text.trim()),
                   ),
                 );
               },

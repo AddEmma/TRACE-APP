@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:trace_app/login/user_password.dart';
 import 'package:trace_app/screens/dashboard_screen.dart';
 // import 'package:trace_app/screens/register_entity_next_screen.dart';
+import 'package:trace_app/home/view/home_screen.dart';
 
 class LoginScreen extends StatefulWidget {
   const LoginScreen({super.key});
@@ -99,7 +100,7 @@ class _LoginScreenState extends State<LoginScreen> {
                         context,
                         MaterialPageRoute(
                           builder: (context) {
-                            return DashboardScreen();
+                            return DashboardScreen(userName: enterName.text.trim());
                           },
                         ),
                       );

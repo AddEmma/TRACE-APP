@@ -3,7 +3,8 @@ import 'package:trace_app/home/view/home_screen.dart';
 // import 'package:trace_app/widgets/icon_widgets.dart';
 
 class DashboardScreen extends StatefulWidget {
-  const DashboardScreen({super.key});
+  final String userName;
+  const DashboardScreen({super.key, required this.userName});
   @override
   State<DashboardScreen> createState() {
     return _DashboardScreen();

@@ -73,7 +73,7 @@ class _HomeScreenState extends State<HomeScreen> {
             Padding(
               padding: const EdgeInsets.only(left: 26),
               child: Text(
-                'Welcome, Caroline Diallo',
+                'Welcome, ${enterName.text.trim()}',
                 style: TextStyle(
                   height: 2,
                   fontSize: 24,

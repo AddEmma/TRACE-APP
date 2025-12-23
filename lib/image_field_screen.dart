@@ -61,6 +61,8 @@ class _ImageFieldScreenState extends State<ImageFieldScreen> {
     return DottedBorder(
       options: RoundedRectDottedBorderOptions(
         radius: Radius.circular(16),
+        strokeWidth: 2,
+        dashPattern: [10, 5],
         color: _selectedImage.isEmpty
             ? Colors.grey.shade300
             : Colors.green.shade200,
@@ -94,7 +96,9 @@ class _ImageFieldScreenState extends State<ImageFieldScreen> {
             ),
 
             Text(
-              '${_selectedImage.length} Images captured',
+              _selectedImage.length <= 1
+                  ? '${_selectedImage.length} Image captured'
+                  : '${_selectedImage.length} Images captured',
               style: TextStyle(fontWeight: FontWeight.bold, fontSize: 18),
             ),
 
